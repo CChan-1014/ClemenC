@@ -8,6 +8,7 @@ This is a placeholder that you should remove once you modify the function.
 
 Author(s): Michael Guerzhoy with tests contributed by Siavash Kazemian.  Last modified: Nov. 1, 2023
 """
+# Comment Test
 def is_empty(board):
     pass
 
