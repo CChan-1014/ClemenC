@@ -10,7 +10,13 @@ Author(s): Michael Guerzhoy with tests contributed by Siavash Kazemian.  Last mo
 """
 # Comment Test
 def is_empty(board):
+    for i in range(len(board)):
+        for j in range(len(board)):
+            if board[i][j] != " ":
+                return False
+    return True
     pass
+
 
 def is_sq_in_board(board, y, x):
     yvalid = None
