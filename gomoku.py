@@ -105,8 +105,113 @@ def score(board):
             open_b[2] + semi_open_b[2] - open_w[2] - semi_open_w[2])
 
 
-def is_win(board):
-    pass
+def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
+    # check if sequence length is alloweed in board
+    if length + x_start <= len(board) and length + y_start <= len(board):
+        continue
+    else:
+        return False
+
+    # left to right
+    if d_y == 0 and d_x == 1:
+        # check if there is a stone of color col before or after the sequence
+        if x_start > 0:
+            if board[y_start][x_start - 1] == col:
+                return False
+
+        if x_start + length + 1 <= len(board):
+            if board[y_start][x_start + length + 1] == col:
+                return False
+
+    # top to bottom
+    elif d_y == 1 and d_x == 0:
+        # check if there is a stone of color col before or after the sequence
+        if y_start > 0:
+            if board[y_start - 1][x_start] == col:
+                return False
+
+        if y_start + length + 1 <= len(board):
+            if board[y_start + length + 1][x_start] == col:
+                return False
+
+    # top left to bottom right
+    elif d_y == 1 and d_x == 1:
+        # check if there is a stone of color col before or after the sequence
+        if y_start > 0 and x_start > 0:
+            if board[y_start - 1][x_start - 1] == col:
+                return False
+
+        if y_start + length + 1 <= len(board) and x_start + length + 1 <= len(board):
+            if board[y_start + length + 1][x_start + length + 1] == col:
+                return False
+
+    # top right to bottom left
+    elif d_y == 1 and d_x == -1:
+        # check if there is a stone of color col before or after the sequence
+        if y_start > 0 and x_start + 1 <= len(board):
+            if board[y_start - 1][x_start + 1] == col:
+                return False
+
+        if y_start + length + 1 <= len(board) and x_start - length - 1 >= 0:
+            if board[y_start + length + 1][x_start - length - 1] == col:
+                return False
+
+    # check if the stones follow the sequence
+    for i in range(length):
+        if board[y_start][x_start] == col:
+            y_start += d_y
+            x_start += d_x
+        return False
+    return True
+
+def is_win(board): # Note: this assumes is_squence_complete is correct but we
+    #were tired while making it and I made some changes to shorten it slightly
+    for i in len(board):
+        for j in len(board): # runs through entire board
+            for k in range(2):
+                if k == 0:
+                    col = "b"
+                else:
+                    col == "w"    # makes sure both white and black pieces get checked
+                if is_sequence_complete(board, col, i, j, 5, 0, 1) and col == "b":
+                    return "Black won"
+                elif is_sequence_complete(board, col, i, j, 5, 0, 1) and col == "w":
+                    return "White won"
+    for i in len(board): # same thing as ^ but running through d_y = 1 and d_x = 0
+        for j in len(board):
+            for k in range(2):
+                if k == 0:
+                    col = "b"
+                else:
+                    col == "w"
+                if is_sequence_complete(board, col, i, j, 5, 1, 0) and col == "b":
+                    return "Black won"
+                elif is_sequence_complete(board, col, i, j, 5, 1, 0) and col == "w":
+                    return "White won"
+    for i in len(board): # same thing as ^ but running through d_y = 1 and d_x = 1
+        for j in len(board):
+            for k in range(2):
+                if k == 0:
+                    col = "b"
+                else:
+                    col == "w"
+                if is_sequence_complete(board, col, i, j, 5, 1, 1) and col == "b":
+                    return "Black won"
+                elif is_sequence_complete(board, col, i, j, 5, 1, 1) and col == "w":
+                    return "White won"
+    for i in len(board): # same thing as ^ but running through d_y = 1 and d_x = -1
+        for j in len(board):
+            for k in range(2):
+                if k == 0:
+                    col = "b"
+                else:
+                    col == "w"
+                if is_sequence_complete(board, col, i, j, 5, 1, -1) and col == "b":
+                    return "Black won"
+                elif is_sequence_complete(board, col, i, j, 5, 1, -1) and col == "w":
+                    return "White won"
+    return "Continue playing"
+    pass # Note, cannot yet tell if game ended in a draw
 
 
 def print_board(board):
