@@ -15,6 +15,7 @@ def is_empty(board):
             if board[i][j] != " ":
                 return False
     return True
+    # iterates through all the board location and if it is not empty returns False
     pass
 
 
