@@ -35,6 +35,34 @@ def is_sq_in_board(board, y, x):
 
 
 def is_bounded(board, y_end, x_end, length, d_y, d_x):
+    # I don't think we need to check to whether the given length is valid 
+    # (i.e. within the index of the board) however caan add that later if necessary - easy fix
+    if x_end == len(board) or y_end == len(board):
+        if board[y_end - (length * d_y)][x_end - (length * d_x)] == " ":
+            return "SEMIOPEN"
+        else:
+            return "CLOSED"
+    # ^ if at right or bottom of borad, then checks if other end of sequnce if opend or closed
+    elif x_end - length == 0 or y_end - length == 0:
+        if board[y_end + d_y][x_end + d_y] == " ":
+            return "SEMIOPEN"
+        else:
+            return "CLOSED"
+    # ^ if at left or top of board, then checks if other end if open or closed
+    elif board[y_end + d_y][x_end + d_x] != " ":
+        if board[y_end - (length * d_y)][x_end - (length * d_x)] == " ":
+            return "SEMIOPEN"
+        else:
+            return "CLOSED"
+    elif board[y_end - (length * d_y)][x_end - (length * d_x)] != " ":
+        if board[y_end + d_y][x_end + d_x] == " ":
+            return "SEMIOPEN"
+        else:
+            return "CLOSED"
+    else:
+        return "OPEN"
+
+    # This could work but it probably has mistakes, MAKE SURE TO TEST
     pass
 
 def detect_row(board, col, y_start, x_start, length, d_y, d_x):
