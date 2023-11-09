@@ -148,11 +148,11 @@ def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
     # top right to bottom left
     elif d_y == 1 and d_x == -1:
         # check if there is a stone of color col before or after the sequence
-        if y_start > 0 and x_start + 1 <= len(board):
+        if y_start > 0 and x_start + 1 < len(board):
             if board[y_start - 1][x_start + 1] == col:
                 return False
 
-        if y_start + length + 1 <= len(board) and x_start - length - 1 >= 0:
+        if y_start + length + 1 < len(board) and x_start - length - 1 >= 0:
             if board[y_start + length + 1][x_start - length - 1] == col:
                 return False
 
