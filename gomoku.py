@@ -108,7 +108,7 @@ def score(board):
 def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
     # check if sequence length is alloweed in board
     if length + x_start <= len(board) and length + y_start <= len(board):
-        continue
+        pass
     else:
         return False
 
@@ -119,7 +119,7 @@ def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
             if board[y_start][x_start - 1] == col:
                 return False
 
-        if x_start + length + 1 <= len(board):
+        if x_start + length + 1 < len(board):
             if board[y_start][x_start + length + 1] == col:
                 return False
 
@@ -130,7 +130,7 @@ def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
             if board[y_start - 1][x_start] == col:
                 return False
 
-        if y_start + length + 1 <= len(board):
+        if y_start + length + 1 < len(board):
             if board[y_start + length + 1][x_start] == col:
                 return False
 
@@ -141,7 +141,7 @@ def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
             if board[y_start - 1][x_start - 1] == col:
                 return False
 
-        if y_start + length + 1 <= len(board) and x_start + length + 1 <= len(board):
+        if y_start + length + 1 < len(board) and x_start + length + 1 < len(board):
             if board[y_start + length + 1][x_start + length + 1] == col:
                 return False
 
@@ -164,10 +164,9 @@ def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
         return False
     return True
 
-def is_win(board): # Note: this assumes is_squence_complete is correct but we
-    #were tired while making it and I made some changes to shorten it slightly
-    for i in len(board):
-        for j in len(board): # runs through entire board
+def is_win(board): # Note: this assumes is_squence_complete is correct but we were tired while making it and I made some changes to shorten it slightly
+    for i in range(len(board)):
+        for j in range(len(board)): # runs through entire board
             for k in range(2):
                 if k == 0:
                     col = "b"
@@ -177,8 +176,8 @@ def is_win(board): # Note: this assumes is_squence_complete is correct but we
                     return "Black won"
                 elif is_sequence_complete(board, col, i, j, 5, 0, 1) and col == "w":
                     return "White won"
-    for i in len(board): # same thing as ^ but running through d_y = 1 and d_x = 0
-        for j in len(board):
+    for i in range(len(board)): # same thing as ^ but running through d_y = 1 and d_x = 0
+        for j in range(len(board)):
             for k in range(2):
                 if k == 0:
                     col = "b"
@@ -188,8 +187,8 @@ def is_win(board): # Note: this assumes is_squence_complete is correct but we
                     return "Black won"
                 elif is_sequence_complete(board, col, i, j, 5, 1, 0) and col == "w":
                     return "White won"
-    for i in len(board): # same thing as ^ but running through d_y = 1 and d_x = 1
-        for j in len(board):
+    for i in range(len(board)): # same thing as ^ but running through d_y = 1 and d_x = 1
+        for j in range(len(board)):
             for k in range(2):
                 if k == 0:
                     col = "b"
@@ -199,8 +198,8 @@ def is_win(board): # Note: this assumes is_squence_complete is correct but we
                     return "Black won"
                 elif is_sequence_complete(board, col, i, j, 5, 1, 1) and col == "w":
                     return "White won"
-    for i in len(board): # same thing as ^ but running through d_y = 1 and d_x = -1
-        for j in len(board):
+    for i in range(len(board)): # same thing as ^ but running through d_y = 1 and d_x = -1
+        for j in range(len(board)):
             for k in range(2):
                 if k == 0:
                     col = "b"
