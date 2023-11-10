@@ -318,57 +318,57 @@ def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
             return False
     return True
 
-def is_win(board): # Note: this assumes is_squence_complete is correct but we were tired while making it and I made some changes to shorten it slightly
-    for i in range(len(board)):
-        for j in range(len(board)): # runs through entire board
-            for k in range(2):
+def is_win(board):
+    for k in range(2):
+        for i in range(len(board)):
+            for j in range(len(board)): # runs through entire board
                 if k == 0:
                     col = "b"
                 else:
-                    col == "w"    # makes sure both white and black pieces get checked
+                    col = "w"    # makes sure both white and black pieces get checked
                 if is_sequence_complete(board, col, i, j, 5, 0, 1) and col == "b":
                     return "Black won"
                 elif is_sequence_complete(board, col, i, j, 5, 0, 1) and col == "w":
                     return "White won"
-    for i in range(len(board)): # same thing as ^ but running through d_y = 1 and d_x = 0
-        for j in range(len(board)):
-            for k in range(2):
+    for k in range(2):
+        for i in range(len(board)): # same thing as ^ but running through d_y = 1 and d_x = 0
+            for j in range(len(board)):
                 if k == 0:
                     col = "b"
                 else:
-                    col == "w"
+                    col = "w"
                 if is_sequence_complete(board, col, i, j, 5, 1, 0) and col == "b":
                     return "Black won"
                 elif is_sequence_complete(board, col, i, j, 5, 1, 0) and col == "w":
                     return "White won"
-    for i in range(len(board)): # same thing as ^ but running through d_y = 1 and d_x = 1
-        for j in range(len(board)):
-            for k in range(2):
+    for k in range(2):
+        for i in range(len(board)): # same thing as ^ but running through d_y = 1 and d_x = 1
+            for j in range(len(board)):
                 if k == 0:
                     col = "b"
                 else:
-                    col == "w"
+                    col = "w"
                 if is_sequence_complete(board, col, i, j, 5, 1, 1) and col == "b":
                     return "Black won"
                 elif is_sequence_complete(board, col, i, j, 5, 1, 1) and col == "w":
                     return "White won"
-    for i in range(len(board)): # same thing as ^ but running through d_y = 1 and d_x = -1
-        for j in range(len(board)):
-            for k in range(2):
+    for k in range(2):
+        for i in range(len(board)): # same thing as ^ but running through d_y = 1 and d_x = -1
+            for j in range(len(board)):
                 if k == 0:
                     col = "b"
                 else:
-                    col == "w"
+                    col = "w"
                 if is_sequence_complete(board, col, i, j, 5, 1, -1) and col == "b":
                     return "Black won"
                 elif is_sequence_complete(board, col, i, j, 5, 1, -1) and col == "w":
                     return "White won"
-    
-    for i in range(len(board)): # runs through board to check if it's full
+
+    for i in range(len(board)): # runs through board to check if its full
         for j in range(len(board)):
             if board[i][j] == " ":
                 return "Continue playing"
-    
+
     return "Draw"
     pass
 
