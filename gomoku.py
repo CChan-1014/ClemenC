@@ -109,7 +109,7 @@ def score(board):
 
 def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
     # check if sequence length is alloweed in board
-    if length + x_start <= len(board) and length + y_start <= len(board):
+    if (length * d_x) + x_start <= len(board) and (length * d_y) + y_start <= len(board):
         pass
     else:
         return False
