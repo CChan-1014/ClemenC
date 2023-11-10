@@ -247,7 +247,7 @@ def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
                 return False
 
         if y_start + length + 1 < len(board):
-            if board[y_start + length + 1][x_start] == col:
+            if board[y_start + length][x_start] == col:
                 return False
 
     # top left to bottom right
@@ -258,7 +258,7 @@ def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
                 return False
 
         if y_start + length + 1 < len(board) and x_start + length + 1 < len(board):
-            if board[y_start + length + 1][x_start + length + 1] == col:
+            if board[y_start + length][x_start + length] == col:
                 return False
 
     # top right to bottom left
@@ -269,7 +269,7 @@ def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
                 return False
 
         if y_start + length + 1 < len(board) and x_start - length - 1 >= 0:
-            if board[y_start + length + 1][x_start - length - 1] == col:
+            if board[y_start + length][x_start - length - 1] == col:
                 return False
 
     # check if the stones follow the sequence
