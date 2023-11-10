@@ -212,7 +212,7 @@ def search_max(board):
     #       returns the (y, x) value of that location in the list
     scores_at_each_location = []
     for i in range(len(board)**2):
-        scores_at_each_location.append(0)
+        scores_at_each_location.append(-1000000)
 
     for i in range(len(board)):
         for j in range(len(board)):
@@ -221,6 +221,13 @@ def search_max(board):
                 the_score_here = score(board)
                 scores_at_each_location[i * len(board) + j] = the_score_here
                 board[i][j] = " "
+
+    max_val = max(scores_at_each_location)
+    ind = scores_at_each_location.index(max_val)
+    move_y = ind // len(board)
+    move_x = ind % len(board)
+
+    return move_y, move_x
 
     max_val = max(scores_at_each_location)
     ind = scores_at_each_location.index(max_val)
