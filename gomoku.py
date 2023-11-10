@@ -121,8 +121,8 @@ def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
             if board[y_start][x_start - 1] == col:
                 return False
 
-        if x_start + length + 1 < len(board):
-            if board[y_start][x_start + length + 1] == col:
+        if x_start + length < len(board):
+            if board[y_start][x_start + length] == col: #### CHECK THIS!!!!!!!!####
                 return False
 
     # top to bottom
@@ -163,7 +163,8 @@ def is_sequence_complete(board, col, y_start, x_start, length, d_y, d_x):
         if board[y_start][x_start] == col:
             y_start += d_y
             x_start += d_x
-        return False
+        else:
+            return False
     return True
 
 def is_win(board): # Note: this assumes is_squence_complete is correct but we were tired while making it and I made some changes to shorten it slightly
