@@ -340,8 +340,14 @@ def is_win(board): # Note: this assumes is_squence_complete is correct but we we
                     return "Black won"
                 elif is_sequence_complete(board, col, i, j, 5, 1, -1) and col == "w":
                     return "White won"
-    return "Continue playing"
-    pass # Note, cannot yet tell if game ended in a draw
+    
+    for i in range(len(board)): # runs through board to check if it's full
+        for j in range(len(board)):
+            if board[i][j] == " ":
+                return "Continue playing"
+    
+    return "Draw"
+    pass
 
 
 def print_board(board):
