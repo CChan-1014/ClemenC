@@ -204,6 +204,29 @@ def detect_rows(board, col, length):
     return open_seq_count, semi_open_seq_count
 
 def search_max(board):
+    #Logic: itererate through entire board,
+    #       check whether square is empty
+    #       simulate placing a black piece there and chack the score(),
+    #       save the result in a list that is the size of the entire board (i.e. the board's length squared)
+    #       Once it has ran through entire board, seaches the saved list for the max value,
+    #       returns the (y, x) value of that location in the list
+    scores_at_each_location = []
+    for i in range(len(board)**2):
+        scores_at_each_location.append(0)
+
+    for i in range(len(board)):
+        for j in range(len(board)):
+            if board[i][j] == " ":
+                board[i][j] = "b"
+                the_score_here = score(board)
+                scores_at_each_location[i * len(board) + j] = the_score_here
+                board[i][j] = " "
+
+    max_val = max(scores_at_each_location)
+    ind = scores_at_each_location.index(max_val)
+    move_y = ind // len(board)
+    move_x = ind % len(board)
+
     return move_y, move_x
 
 def score(board):
