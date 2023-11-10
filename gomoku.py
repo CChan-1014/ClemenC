@@ -73,6 +73,120 @@ def detect_row(board, col, y_start, x_start, length, d_y, d_x):
 def detect_rows(board, col, length):
     ####CHANGE ME
     open_seq_count, semi_open_seq_count = 0, 0
+        open_seq_num = 0
+    semi_open_seq_num = 0
+
+    for y_start in range(len(board)):
+        for x_start in range(len(board)):
+            # below is left to right case
+            if is_sequence_complete(board, col, y_start, x_start, length, 0, 1):
+                if x_start == 0: # if starts at left side of board
+                    if x_start + length < len(board): # makes sure doesn't go from one side to other side of board
+                        if board[y_start][x_start + length] == " ":
+                            semi_open_seq_num += 1
+
+                elif x_start + length == len(board): # if ends at right side of boad
+                    if x_start - 1 >= 0:  # ensures its within correct index
+                        if board[y_start][x_start - 1] == " ":
+                            semi_open_seq_num += 1
+
+                elif board[y_start][x_start - 1] != " ":   # if left side is closed
+                    if x_start + length < len(board): # makes sure doesn't go from one side to other side of board
+                        if board[y_start][x_start + length] == " ":
+                            semi_open_seq_num += 1
+
+                elif board[y_start][x_start + length] != " ":   # if right side is closed
+                    if x_start - 1 >= 0:  # ensures its within correct index
+                        if board[y_start][x_start - 1] == " ":
+                            semi_open_seq_num += 1
+
+                else:   # if all of this is not true then it should be open
+                    open_seq_num += 1
+
+    for y_start in range(len(board)):
+        for x_start in range(len(board)):
+            # below is top to bottom case
+            if is_sequence_complete(board, col, y_start, x_start, length, 1, 0):
+                if y_start == 0: # if starts at left side of board
+                    if y_start + length < len(board): # makes sure doesn't go from one side to other side of board
+                        if board[y_start + length][x_start] == " ":
+                            semi_open_seq_num += 1
+
+                elif y_start + length == len(board): # if ends at right side of boad
+                    if y_start - 1 >= 0:  # ensures its within correct index
+                        if board[y_start - 1][x_start] == " ":
+                            semi_open_seq_num += 1
+
+                elif board[y_start - 1][x_start] != " ":   # if left side is closed
+                    if y_start + length < len(board): # makes sure doesn't go from one side to other side of board
+                        if board[y_start + length][x_start] == " ":
+                            semi_open_seq_num += 1
+
+                elif board[y_start + length][x_start] != " ":   # if right side is closed
+                    if y_start - 1 >= 0:  # ensures its within correct index
+                        if board[y_start - 1][x_start] == " ":
+                            semi_open_seq_num += 1
+
+                else:   # if all of this is not true then it should be open
+                    open_seq_num += 1
+
+    for y_start in range(len(board)):
+        for x_start in range(len(board)):
+            # below is top left to bottom right (diagonal) case
+            if is_sequence_complete(board, col, y_start, x_start, length, 1, 1):
+                if y_start == 0 or x_start == 0: # if starts at left side or top of board
+                    if y_start + length < len(board) and x_start + length < len(board): # makes sure doesn't go from one side to other side of board
+                        if board[y_start + length][x_start + length] == " ":
+                            semi_open_seq_num += 1
+
+                elif y_start + length == len(board) or x_start + length == len(board): # if ends at right or bottom of board
+                    if y_start - 1 >= 0 and x_start - 1 >= 0:  # ensures its within correct index
+                        if board[y_start - 1][x_start - 1] == " ":
+                            semi_open_seq_num += 1
+
+                elif board[y_start - 1][x_start - 1] != " ":   # if top left side is closed
+                    if y_start + length < len(board) and x_start + length < len(board): # makes sure doesn't go from one side to other side of board
+                        if board[y_start + length][x_start + length] == " ":
+                            semi_open_seq_num += 1
+
+                elif board[y_start + length][x_start + length] != " ":   # if bottom right side is closed
+                    if y_start - 1 >= 0 and x_start - 1 >= 0:  # ensures its within correct index
+                        if board[y_start - 1][x_start - 1] == " ":
+                            semi_open_seq_num += 1
+
+                else:   # if all of this is not true then it should be open
+                    open_seq_num += 1
+
+    for y_start in range(len(board)):
+        for x_start in range(len(board)):
+            # below is top right to bottom left (diagonal) case
+            if is_sequence_complete(board, col, y_start, x_start, length, 1, -1):
+                if y_start == 0 or x_start == len(board) - 1: # if starts at right side or top of board
+                    if y_start + length < len(board) and x_start - length < len(board): # makes sure doesn't go from one side to other side of board
+                        if board[y_start + length][x_start - length] == " ":
+                            semi_open_seq_num += 1
+
+                elif y_start + length == len(board) or x_start - length == -1: # if ends at left or bottom of board
+                    if y_start - 1 >= 0 and x_start + 1 < len(board):  # ensures its within correct index
+                    # CHECK THIS ^^^^ (I'm pretty sure this works though)
+                        if board[y_start - 1][x_start + 1] == " ":
+                            semi_open_seq_num += 1
+
+                elif board[y_start - 1][x_start + 1] != " ":   # if top right side is closed
+                    if y_start + length < len(board) and x_start - length >= 0: # makes sure doesn't go from one side to other side of board
+                        if board[y_start + length][x_start - length] == " ":
+                            semi_open_seq_num += 1
+
+                elif board[y_start + length][x_start - length] != " ":   # if bottom left side is closed
+                    if y_start - 1 >= 0 and x_start + 1 < len(board):  # ensures its within correct index
+                        if board[y_start - 1][x_start + 1] == " ":
+                            semi_open_seq_num += 1
+
+                else:   # if all of this is not true then it should be open 
+                    open_seq_num += 1
+
+    open_seq_count, semi_open_seq_count = open_seq_num, semi_open_seq_num
+
     return open_seq_count, semi_open_seq_count
 
 def search_max(board):
