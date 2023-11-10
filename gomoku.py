@@ -68,6 +68,20 @@ def is_bounded(board, y_end, x_end, length, d_y, d_x):
     pass
 
 def detect_row(board, col, y_start, x_start, length, d_y, d_x):
+    open_seq_count, semi_open_seq_count = 0, 0
+    open_seq_num, semi_open_seq_num = 0, 0
+
+    for i in range(len(board)):
+        if y_start + ((i + length) * d_y) <= len(board) and x_start + ((i + length) * d_x) <= len(board):
+        # ^ makes sure there are no indexing issues
+            if is_sequence_complete(board, col, y_start + i * d_y, x_start + i * d_x, length, d_y, d_x):
+                if is_bounded(board, y_start + (( i + length- 1) * d_y), x_start + ((i + length - 1) * d_x), length, d_y, d_x) == "OPEN":
+                    open_seq_num += 1
+                elif is_bounded(board, y_start + (( i + length - 1) * d_y), x_start + ((i + length - 1) * d_x), length, d_y, d_x) == "SEMIOPEN":
+                    semi_open_seq_num += 1
+
+    open_seq_count, semi_open_seq_count = open_seq_num, semi_open_seq_num
+
     return open_seq_count, semi_open_seq_count
 
 def detect_rows(board, col, length):
