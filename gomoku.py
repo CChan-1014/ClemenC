@@ -31,7 +31,10 @@ def is_sq_in_board(board, y, x):
     if yvalid and xvalid:
         return True
 
-
+#### if it moves to the right and starts at y = 0 and x = 2, etc, this might not work because y end is 0 but it can still be open ****CHECK****
+#### same thing for the bottom, check
+#### it might be fixed with the length * d_x and length * d_y
+# Please ccheck this Clem, but I think its fixed
 def is_bounded(board, y_end, x_end, length, d_y, d_x):
     # I don't think we need to check to whether the given length is valid 
     # (i.e. within the index of the board) however caan add that later if necessary - easy fix
