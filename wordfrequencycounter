@@ -1,1 +1,66 @@
+# Problem 3
+import time
+
+# a.
+words = open("text.txt", encoding="latin-1").read().split()
+
+pride_and_prejudice_words = open("Pride_and_Prejudice.txt", encoding="latin-1").read().split()
+
+def make_the_dict(words_list):
+    word_counts = {}
+    for word in words_list:
+        if word not in word_counts:
+            word_counts[word] = 1
+        else:
+            word_counts[word] += 1
+
+    return word_counts
+
+#print(make_the_dict(words))
+#print(word_counts)
+
+# b.
+
+def top10(L):
+    top10 = []
+    for i in range(10):
+        top10.append(max(L))
+        L.remove(max(L))
+    return top10
+
+List = []
+for i in range(1, 101):
+    List.append(i)
+#print(top10(List))
+
+# c.
+
+start = time.time()
+
+pnp_dict = make_the_dict(pride_and_prejudice_words)
+
+#print(pnp_dict)
+
+inv_pnp_dict = {v: k for k, v in pnp_dict.items()}
+
+list_of_keys = []
+for key in inv_pnp_dict.keys():
+    list_of_keys.append(key)
+
+#print(list_of_keys)
+kiernan = top10(list_of_keys)
+
+
+
+top_10_words = {}
+
+for i in kiernan:
+    top_10_words[i] = inv_pnp_dict[i]
+
+final_list = {v: k for k, v in top_10_words.items()}
+print(final_list)
+
+end = time.time()
+print(end-start)
+
 
